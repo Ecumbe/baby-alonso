@@ -1,0 +1,43 @@
+/* ==========================================================================
+   VARIABLES GLOBALES - TEMÁTICA WINNIE POOH BABY
+   ========================================================================== */
+:root {
+  /* Paleta pastel cálida tipo acuarela */
+  --color-cream: #fdf8ee;
+  --color-cream-soft: #fffdf8;
+  --color-honey-light: #f9e4a7;
+  --color-honey: #e8b84b;
+  --color-honey-dark: #c9922a;
+  --color-sage-light: #e5ede0;
+  --color-sage: #9cb38f;
+  --color-sky-soft: #e6f0f5;
+  --color-blush: #f6dfd7;
+  --color-brown-ink: #5a4232;
+  --color-brown-soft: #856b58;
+  --color-white: #ffffff;
+
+  /* Estados */
+  --color-success: #4a8b5c;
+  --color-error: #c45448;
+
+  /* Tipografías cargadas desde assets/fonts/ + respaldos */
+  --font-display: 'PoohFont', 'Fredoka', cursive, sans-serif;
+  --font-script: 'PoohFont', 'SephoraFont', 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'SephoraFont', 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Quicksand', 'BaltimeFont', system-ui, -apple-system, sans-serif;
+
+  /* Layout responsive móvil */
+  --stage-max-width: 480px;
+  --radius-card: 24px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 12px 32px rgba(90, 66, 50, 0.12);
+  --shadow-honey: 0 8px 20px rgba(201, 146, 42, 0.28);
+
+  /* Capas (z-index) */
+  --z-bg-png: 1;
+  --z-content: 10;
+  --z-name-gate: 50;
+  --z-welcome: 80;
+  --z-debug-grid: 900;
+  --z-debug-hud: 950;
+}

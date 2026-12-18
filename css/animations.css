@@ -1,0 +1,509 @@
+/* ==========================================================================
+   ANIMACIONES DE BIENVENIDA, PARALLAX, DIBUJO DEL NOMBRE Y SCROLL
+   ========================================================================== */
+
+/* Flotado suave para nubes, abejitas o globos PNG */
+@keyframes floatGentle {
+
+  0%,
+  100% {
+    transform: translate(-50%, -50%) translate(0px, 0px);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) translate(5px, -10px);
+  }
+}
+
+.png-slot--floating {
+  animation: floatGentle 4.6s ease-in-out infinite;
+}
+
+@keyframes cloudEnterLeft {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateX(-110vw);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateX(0);
+  }
+}
+
+@keyframes cloudEnterRight {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateX(110vw);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateX(0);
+  }
+}
+
+.welcome-cloud-left,
+.welcome-cloud-right {
+  opacity: 0;
+}
+
+.welcome-screen.is-animating .welcome-cloud-left {
+  animation: cloudEnterLeft 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+.welcome-screen.is-animating .welcome-cloud-right {
+  animation: cloudEnterRight 1.45s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+}
+
+@keyframes floatCloudLeftImage {
+  0%,
+  100% { transform: translate(0, 0); }
+  50% { transform: translate(5px, -10px); }
+}
+
+@keyframes floatCloudRightImage {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(-9px, 7px);
+  }
+}
+
+.welcome-cloud-left img {
+  animation: floatCloudLeftImage 4.6s ease-in-out infinite;
+}
+
+.welcome-cloud-right img {
+  animation: floatCloudRightImage 6.1s ease-in-out -1.7s infinite;
+}
+
+/* 1. Estado inicial antes de disparar la secuencia de bienvenida */
+.welcome-bg-anim {
+  opacity: 0;
+  filter: blur(26px);
+  transform: translateY(-4%) scale(1.24);
+  will-change: opacity, filter, transform;
+}
+
+/* Entra difuminado y queda más arriba para encuadrar el cielo y el césped */
+@keyframes welcomeBgBlurIn {
+  0% {
+    opacity: 0;
+    filter: blur(26px);
+    transform: translateY(-4%) scale(1.24);
+  }
+
+  55% {
+    opacity: 0.95;
+    filter: blur(6px);
+    transform: translateY(-5.5%) scale(1.18);
+  }
+
+  100% {
+    opacity: 1;
+    filter: blur(0.5px);
+    transform: translateY(-4%) scale(1.05);
+  }
+}
+
+.welcome-screen.is-animating .welcome-bg-anim {
+  animation: welcomeBgBlurIn 1.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes welcomePrefixIn {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.94);
+    filter: blur(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.welcome-prefix {
+  opacity: 0;
+}
+
+.welcome-screen.is-animating .welcome-prefix {
+  animation: welcomePrefixIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+}
+
+/* 2. Imagen principal de bienvenida subiendo desde abajo tipo parallax */
+.welcome-parallax-rise {
+  opacity: 0;
+  transform: translate(-50%, calc(-50% + 220px)) scale(0.88);
+  will-change: opacity, transform;
+}
+
+@keyframes parallaxRiseUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 220px)) scale(0.88);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--px, 0px)), calc(-50% + var(--py, 0px) - 8px)) scale(1.01);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--px, 0px)), calc(-50% + var(--py, 0px))) scale(1);
+  }
+}
+
+.welcome-screen.is-animating .welcome-parallax-rise {
+  animation: parallaxRiseUp 1.55s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+}
+
+.welcome-screen.is-parallax-ready .welcome-parallax-rise {
+  animation: none;
+  opacity: 1;
+  transform: translate(calc(-50% + var(--px, 0px)), calc(-50% + var(--py, 0px))) scale(1);
+  transition: transform 0.18s ease-out;
+}
+
+@keyframes welcomePoohZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.035); }
+}
+
+.welcome-screen.is-parallax-ready .welcome-parallax-rise img {
+  animation: welcomePoohZoom 3s ease-in-out infinite alternate;
+  transform-origin: center 65%;
+}
+
+/* 3. Dibujo progresivo letra por letra para "Allonso" */
+@keyframes letterBrushDraw {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: translateY(10px) scale(0.86) rotate(-4deg);
+    filter: blur(4px);
+  }
+
+  65% {
+    opacity: 1;
+    clip-path: inset(0 0% 0 0);
+    transform: translateY(-2px) scale(1.04) rotate(1deg);
+    filter: blur(0px);
+  }
+
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0% 0 0);
+    transform: translateY(0) scale(1) rotate(0deg);
+    filter: blur(0px);
+  }
+}
+
+.draw-letter {
+  display: inline-block;
+  opacity: 0;
+  animation: letterBrushDraw 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Ligera animación continua subiendo y bajando cuando termina de dibujarse */
+@keyframes letterBobWave {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.is-bobbing .draw-letter {
+  opacity: 1;
+  clip-path: none;
+  filter: none;
+  animation: letterBobWave 2.4s ease-in-out infinite;
+  animation-delay: var(--bob-delay, 0ms) !important;
+}
+
+/* Abeja volando solo en bienvenida, con rastro punteado que se desvanece en movimiento. */
+.bee-flight {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bee-flight-trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.bee-trail-segment {
+  fill: #744e23;
+}
+
+.bee-flight-image {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 54px;
+  height: auto;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.honey-jar-slot {
+  --honey-jar-offset: 115vw;
+  opacity: 0;
+  filter: blur(10px);
+  transform: translate(-50%, -50%) translateX(var(--honey-jar-offset));
+  z-index: calc(var(--z-content) + 3);
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 1s ease, filter 1.1s ease;
+}
+
+.honey-jar-slot.is-visible {
+  --honey-jar-offset: 0;
+  opacity: 1;
+  filter: blur(0);
+}
+
+.honey-jar-slot.is-exiting-top {
+  --honey-jar-offset: 115vw;
+  opacity: 0;
+  filter: blur(11px);
+}
+
+.countdown-bee-slot {
+  --countdown-bee-travel: -60vw;
+  --countdown-bee-opacity: 0;
+  --countdown-bee-facing: 1;
+  transform: translate(-50%, -50%) translateX(var(--countdown-bee-travel));
+  opacity: var(--countdown-bee-opacity);
+  z-index: calc(var(--z-content) + 2);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.countdown-bee-trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: calc(var(--z-content) + 1);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.countdown-bee-slot img {
+  transform-origin: center;
+  transform: scaleX(var(--countdown-bee-facing));
+}
+
+.countdown-bee-slot.is-active img {
+  animation: countdownBeeFlutter 2.1s ease-in-out infinite;
+}
+
+@keyframes countdownBeeFlutter {
+  0%,
+  100% { transform: translate(0, 0) scaleX(var(--countdown-bee-facing)); }
+  25% { transform: translate(4px, -3px) scaleX(var(--countdown-bee-facing)); }
+  75% { transform: translate(-3px, -1px) scaleX(var(--countdown-bee-facing)); }
+}
+
+.countdown-trail-dot {
+  fill: rgba(116, 78, 35, 0.76);
+  animation: countdownTrailFade 1.6s ease-out forwards;
+}
+
+@keyframes countdownTrailFade {
+  from { opacity: 0.8; }
+  to { opacity: 0; }
+}
+
+.scroll-frosted-edge {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  width: min(100vw, var(--stage-max-width));
+  height: clamp(3.5rem, 9vh, 6rem);
+  transform: translateX(-50%);
+  z-index: calc(var(--z-content) + 5);
+  pointer-events: none;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 16%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 16%, transparent 100%);
+  background: linear-gradient(180deg, rgba(253, 248, 238, 0.66), rgba(253, 248, 238, 0));
+}
+
+@keyframes honeyJarSway {
+  from { transform: rotate(-20deg); }
+  to { transform: rotate(20deg); }
+}
+
+.honey-jar-slot.is-visible img {
+  transform-origin: center center;
+  animation: honeyJarSway 3.8s ease-in-out infinite alternate;
+}
+
+@keyframes heroPoohFloat {
+  0%,
+  100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.025); }
+}
+
+.inv-hero [data-png-slot="hero-pooh"] img {
+  transform-origin: center bottom;
+  animation: heroPoohFloat 4.2s ease-in-out infinite;
+}
+
+@keyframes heroBalloonsFloat {
+  0%,
+  100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.hero-balloon-slot img {
+  transform-origin: center;
+  animation: heroBalloonsFloat 5s ease-in-out infinite;
+}
+
+@media (min-width: 600px) {
+  .bee-flight-image {
+    width: 66px;
+  }
+}
+
+/* Subtítulo manuscrito "está por llegar" */
+.is-typing::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 0.9em;
+  margin-left: 4px;
+  vertical-align: -0.08em;
+  border-right: 2px solid var(--color-honey-dark);
+  animation: caretBlink 0.7s infinite;
+}
+
+@keyframes caretBlink {
+
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 4. Botón de bienvenida oculto hasta que termina la animación */
+.welcome-cta-hidden {
+  opacity: 0;
+  transform: translateY(18px) scale(0.95);
+  pointer-events: none;
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.welcome-cta-hidden.is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* Desaparición de la pantalla de bienvenida */
+@keyframes welcomeDisappear {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.08) translateY(-28px);
+    filter: blur(8px);
+  }
+}
+
+.welcome-screen.is-leaving {
+  animation: welcomeDisappear 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+}
+
+/* Entrada suave del modal de nombre y de la invitación */
+@keyframes cardAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.is-entering {
+  animation: cardAppear 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ==========================================================================
+   ANIMACIONES AL DESLIZAR (ENTRAR Y DESAPARECER AL SALIR DEL VIEWPORT)
+   ========================================================================== */
+[data-scroll-anim] {
+  opacity: 0;
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.75s ease;
+  will-change: opacity, transform;
+}
+
+[data-scroll-anim='fade-up'] {
+  transform: translateY(36px) scale(0.97);
+}
+
+[data-scroll-anim='zoom-fade'] {
+  transform: scale(0.9);
+}
+
+[data-scroll-anim='slide-left'] {
+  transform: translateX(-36px);
+}
+
+[data-scroll-anim='slide-right'] {
+  transform: translateX(36px);
+}
+
+[data-scroll-anim].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0px);
+}
+
+[data-scroll-anim].is-exiting-top {
+  opacity: 0;
+  transform: translateY(-28px) scale(0.96);
+  filter: blur(3px);
+}
+
+[data-scroll-anim].is-exiting-bottom {
+  opacity: 0;
+  transform: translateY(34px) scale(0.96);
+}

@@ -1,0 +1,43 @@
+/* ==========================================================================
+   FUENTES PERSONALIZADAS DESDE assets/fonts/
+   ========================================================================== */
+
+@font-face {
+  font-family: 'PoohFont';
+  src: url('../assets/fonts/pooh.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PigletFont';
+  src: url('../assets/fonts/Piglet.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'HelloHoney';
+  src: url('../assets/fonts/hello%20honey.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'BaltimeFont';
+  src: url('../assets/fonts/Baltime.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SephoraFont';
+  src: url('../assets/fonts/Sephora%20%26%20Hayden.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}

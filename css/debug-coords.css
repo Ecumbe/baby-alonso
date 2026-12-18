@@ -1,0 +1,167 @@
+/* ==========================================================================
+   MODO COORDENADAS / INSPECTOR VISUAL PARA UBICAR IMÁGENES PNG
+   Se activa con DEBUG_COORDS: true en js/config.js (o ?coords=1 en la URL)
+   ========================================================================== */
+
+body.debug-coords-active [data-coord-section] {
+  outline: 1.5px dashed rgba(214, 69, 65, 0.35);
+  outline-offset: -2px;
+}
+
+/* Oculta solo el contorno punteado sobre la sección de información del evento. */
+body.debug-coords-active #sec-details {
+  outline: none;
+}
+
+/* Evita que la barra flotante de coordenadas tape el botón "salir" del footer */
+body.debug-coords-active .inv-footer {
+  padding-bottom: 6.5rem;
+}
+
+/* Etiqueta superior izquierda de cada sección */
+body.debug-coords-active [data-coord-section]::before {
+  content: 'SECCIÓN: ' attr(data-coord-section);
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: var(--z-debug-grid);
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(35, 31, 32, 0.72);
+  color: #fff;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+/* Cuadrícula porcentual (cada 10%) */
+body.debug-coords-active.debug-grid-on [data-coord-section]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-debug-grid);
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(220, 60, 60, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(220, 60, 60, 0.14) 1px, transparent 1px);
+  background-size: 10% 10%;
+}
+
+/* Marcadores visibles SOLO para espacios PNG flotantes/personajes (nunca fondos) */
+body.debug-coords-active.debug-slots-on .png-slot:not(.png-slot--bg) {
+  border: 1.5px dashed rgba(37, 99, 235, 0.65);
+  background: rgba(37, 99, 235, 0.06);
+  min-height: 44px;
+  border-radius: 10px;
+}
+
+body.debug-coords-active.debug-slots-on .png-slot:not(.png-slot--bg)::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: rgba(37, 99, 235, 0.85);
+  color: #fff;
+  font-family: monospace;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+/* Punto marcador donde hiciste clic/tap */
+.coord-pin {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ef4444;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: calc(var(--z-debug-grid) + 5);
+}
+
+/* HUD flotante del inspector */
+.coord-hud {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(94vw, 450px);
+  z-index: var(--z-debug-hud);
+  background: rgba(24, 24, 27, 0.92);
+  color: #fafafa;
+  border-radius: 14px;
+  padding: 10px 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+}
+
+.coord-hud-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.coord-hud-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.coord-hud-body {
+  margin-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 8px;
+}
+
+.coord-readout {
+  margin-bottom: 6px;
+  color: #e4e4e7;
+}
+
+.coord-scroll-readout {
+  margin: 0 0 7px;
+  color: #fde68a;
+  font-family: monospace;
+  font-size: 11px;
+}
+
+.coord-copy-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 5px 8px;
+  border-radius: 8px;
+}
+
+.coord-copy-row code {
+  font-family: monospace;
+  font-size: 11px;
+  color: #fde68a;
+  overflow-x: auto;
+}
+
+.coord-btn {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.coord-btn--primary {
+  background: #eab308;
+  color: #18181b;
+  border-color: transparent;
+  font-weight: 700;
+}

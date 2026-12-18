@@ -1,0 +1,464 @@
+/* ==========================================================================
+   COMPONENTES VISUALES (BIENVENIDA INDEPENDIENTE, MODAL NOMBRE, INVITACIÓN)
+   ========================================================================== */
+
+/* 1. Pantalla de Bienvenida (totalmente independiente y fondo propio) */
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  max-width: var(--stage-max-width);
+  margin: 0 auto;
+  z-index: var(--z-welcome);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1.5rem 22vh;
+  text-align: center;
+  /* Background exclusivo e independiente al de la invitación */
+  background: linear-gradient(180deg, #cfe8f6 0%, #e9f5fb 68%, #cfe2a8 100%);
+  overflow: hidden;
+}
+
+.welcome-content {
+  position: relative;
+  z-index: var(--z-content);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.05rem;
+  margin-top: 0;
+}
+
+.welcome-typewriter {
+  min-height: 9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.welcome-title {
+  font-size: clamp(4.2rem, 18vw, 6.2rem);
+  color: #4f3523;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-shadow:
+    0 3px 0 rgba(255, 255, 255, 0.92),
+    0 8px 22px rgba(255, 255, 255, 0.88);
+}
+
+.welcome-prefix {
+  font-size: clamp(1.8rem, 8vw, 2.6rem);
+  color: #4f3523;
+  line-height: 1;
+  text-shadow:
+    0 3px 0 rgba(255, 255, 255, 0.92),
+    0 8px 22px rgba(255, 255, 255, 0.88);
+}
+
+.welcome-arrival {
+  /* Ajusta aquí el tamaño de "está por llegar" (mínimo, adaptable, máximo). */
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  font-weight: 400;
+  color: #4f3523;
+  line-height: 1.15;
+  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.95);
+}
+
+/* Botón estilo Miel */
+.btn-honey {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.75rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--color-honey) 0%, var(--color-honey-dark) 100%);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-honey);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-honey:hover,
+.btn-honey:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(201, 146, 42, 0.36);
+}
+
+.btn-honey:active {
+  transform: scale(0.98);
+}
+
+.btn-honey:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* Tarjeta estilo libro de cuentos */
+.storybook-card {
+  background: rgba(255, 253, 248, 0.9);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(232, 184, 75, 0.38);
+  border-radius: var(--radius-card);
+  padding: clamp(1.4rem, 4.5vw, 2rem);
+  box-shadow: var(--shadow-soft);
+}
+
+/* 2. Modal compacto de Nombre y Apellido (botoncito al lado) */
+.name-gate {
+  position: relative;
+  min-height: 100dvh;
+  z-index: var(--z-name-gate);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1.1rem;
+  background: linear-gradient(180deg, var(--color-cream) 0%, var(--color-sage-light) 100%);
+}
+
+.name-gate-card {
+  position: relative;
+  z-index: var(--z-content);
+  width: 100%;
+  text-align: center;
+}
+
+.gate-compact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.gate-prompt {
+  display: block;
+  font-size: clamp(1.45rem, 5.2vw, 1.75rem);
+  line-height: 1.2;
+  color: var(--color-brown-ink);
+}
+
+.gate-inline-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.gate-inline-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.btn-inline {
+  padding: 0.8rem 1.15rem;
+  border-radius: 14px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.card-desc {
+  font-size: 0.95rem;
+  color: var(--color-brown-soft);
+  margin-bottom: 1rem;
+}
+
+.rsvp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  text-align: left;
+}
+
+.field-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-brown-ink);
+}
+
+.field-input {
+  width: 100%;
+  padding: 0.82rem 1rem;
+  border-radius: 14px;
+  border: 1.5px solid rgba(133, 107, 88, 0.28);
+  background: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-brown-ink);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field-input:focus {
+  border-color: var(--color-honey-dark);
+  box-shadow: 0 0 0 3px rgba(232, 184, 75, 0.25);
+}
+
+.form-feedback {
+  min-height: 1.25rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.form-feedback.is-success {
+  color: var(--color-success);
+}
+
+.form-feedback.is-error {
+  color: var(--color-error);
+}
+
+/* 3. Invitación Principal: fondo propio continuo y bien ajustado */
+.invitation-main {
+  background-color: var(--color-cream);
+  background-image: url('../assets/images/backgrounds/fondo-invitacion.png');
+  background-size: 100% auto;
+  background-repeat: repeat-y;
+  background-position: top center;
+}
+
+.inv-hero {
+  background: linear-gradient(180deg, rgba(255, 249, 236, 0.35) 0%, rgba(253, 248, 238, 0.52) 100%);
+}
+
+.inv-countdown {
+  background: rgba(253, 248, 238, 0.36);
+}
+
+.inv-details {
+  background: rgba(247, 250, 243, 0.34);
+}
+
+.inv-gifts {
+  background: rgba(255, 247, 242, 0.34);
+}
+
+.inv-rsvp {
+  background: rgba(253, 248, 238, 0.38);
+}
+
+.guest-ribbon {
+  display: inline-block;
+  padding: 0.4rem 1.05rem;
+  margin-bottom: 1rem;
+  border-radius: var(--radius-pill);
+  background: rgba(249, 228, 167, 0.92);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-brown-ink);
+  box-shadow: 0 4px 12px rgba(90, 66, 50, 0.08);
+}
+
+.hero-name {
+  font-size: clamp(2.3rem, 10vw, 3rem);
+  line-height: 1;
+  margin: 0.35rem 0 0.75rem;
+  text-shadow: 0 2px 12px rgba(255, 255, 255, 0.85);
+}
+
+.hero-invitation-message {
+  max-width: 38ch;
+  margin: 0 auto 0.65rem;
+  color: var(--color-brown-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1.12rem, 4.8vw, 1.42rem);
+  font-weight: 600;
+  line-height: 1.45;
+  text-shadow: 0 2px 12px rgba(255, 255, 255, 0.85);
+}
+
+.hero-parents {
+  font-size: 0.90rem;
+  font-weight: 600;
+  color: var(--color-brown-ink);
+  background: rgba(255, 253, 248, 0.72);
+  display: inline-block;
+  padding: 0.25rem 0.9rem;
+  border-radius: var(--radius-pill);
+  opacity: 0.9;
+}
+
+.scroll-hint {
+  position: absolute;
+  left: 50%;
+  top: 90%;
+  z-index: var(--z-content);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-brown-ink);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.hero-balloon-slot {
+  transform: translate(-50%, -50%) scale(var(--hero-balloon-scale, 1));
+  transform-origin: center;
+  will-change: transform;
+}
+
+.inv-countdown .section-inner {
+  top: -7vh;
+}
+
+.scroll-arrow {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+/* Cuenta regresiva */
+.quote-pooh {
+  font-size: 1.45rem;
+  color: var(--color-brown-soft);
+  margin-bottom: 1rem;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+.count-box {
+  background: var(--color-cream);
+  border: 1px solid rgba(232, 184, 75, 0.45);
+  border-radius: 16px;
+  padding: 0.75rem 0.25rem;
+}
+
+.count-num {
+  display: block;
+  font-size: clamp(1.4rem, 5vw, 1.85rem);
+  font-weight: 700;
+  color: var(--color-honey-dark);
+}
+
+.count-lbl {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-brown-soft);
+}
+
+/* Lista de detalles */
+.details-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  text-align: left;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.details-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.detail-icon {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.info-pill-block {
+  background: var(--color-cream);
+  border-radius: 16px;
+  padding: 1rem;
+  margin-top: 0.85rem;
+  text-align: left;
+}
+
+.info-pill-block h4 {
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Switch de asistencia dentro de la invitación */
+.status-switch-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-bottom: 0.55rem;
+}
+
+.status-btn {
+  padding: 0.72rem 0.5rem;
+  border-radius: 14px;
+  border: 1.5px solid rgba(133, 107, 88, 0.25);
+  background: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-brown-soft);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.status-btn.is-active {
+  background: var(--color-honey-light);
+  border-color: var(--color-honey-dark);
+  color: var(--color-brown-ink);
+  box-shadow: 0 4px 12px rgba(201, 146, 42, 0.18);
+}
+
+.card-divider {
+  border: none;
+  border-top: 1px solid rgba(133, 107, 88, 0.18);
+  margin: 1.15rem 0;
+}
+
+.wish-subheading {
+  font-size: 1.35rem;
+  margin-bottom: 0.65rem;
+}
+
+/* Footer y botón súper pequeño "salir" */
+.inv-footer {
+  padding: 2.2rem 1rem 2rem;
+  text-align: center;
+  background: rgba(253, 248, 238, 0.78);
+  color: var(--color-brown-soft);
+}
+
+.inv-footer p {
+  font-size: 1.55rem;
+  color: var(--color-brown-ink);
+}
+
+.exit-row {
+  margin-top: 1.4rem;
+}
+
+.btn-exit-tiny {
+  background: none;
+  border: none;
+  padding: 0.4rem 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  color: var(--color-brown-ink);
+  opacity: 0.72;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.btn-exit-tiny:hover {
+  opacity: 1;
+}

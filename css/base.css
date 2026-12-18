@@ -1,0 +1,135 @@
+/* ==========================================================================
+   ESTILOS BASE & RESPONSIVE MOBILE-FIRST
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-brown-ink);
+  background: radial-gradient(circle at top, #f7edd9 0%, #eadbc0 100%);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  line-height: 1.55;
+}
+
+/* Lienzo principal: ocupa el 100% en celular y se centra como tarjeta en PC */
+.app-stage {
+  position: relative;
+  width: 100%;
+  max-width: var(--stage-max-width);
+  min-height: 100dvh;
+  margin: 0 auto;
+  background-color: var(--color-cream);
+  box-shadow: 0 0 40px rgba(90, 66, 50, 0.14);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* Capa de imágenes PNG posicionables por coordenadas (%) */
+.png-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-bg-png);
+  overflow: hidden;
+}
+
+.png-slot {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: var(--w, 40%);
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+/* Los fondos siempre ocupan el 100% exacto sin desplazamientos por translate */
+.png-slot--bg {
+  inset: 0;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  z-index: 1;
+}
+
+.png-slot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.png-slot--bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+/* Secciones principales de la invitación */
+.inv-section {
+  position: relative;
+  min-height: 92dvh;
+  padding: clamp(2.5rem, 6vh, 4rem) clamp(1.1rem, 5vw, 1.75rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.section-inner {
+  position: relative;
+  z-index: var(--z-content);
+  width: 100%;
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-honey-dark);
+  margin-bottom: 0.45rem;
+}
+
+.section-heading {
+  font-size: clamp(1.85rem, 6vw, 2.35rem);
+  line-height: 1.15;
+  color: var(--color-brown-ink);
+  margin-bottom: 0.85rem;
+}

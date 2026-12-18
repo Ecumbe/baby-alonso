@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Baby Shower — Alonso Benjamín está por llegar</title>
+  <meta name="description"
+    content="¡Acompáñanos a celebrar la llegada de Alonso Benjamín! Invitación interactiva temática Winnie Pooh Baby." />
+
+  <!-- Fuentes de respaldo (Google Fonts) mientras agregas tus fuentes en assets/fonts/ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,600&family=Fredoka:wght@400;500;600&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Estilos modulares -->
+  <link rel="stylesheet" href="css/variables.css?v=20261218-9" />
+  <link rel="stylesheet" href="css/fonts.css?v=20261218-9" />
+  <link rel="stylesheet" href="css/base.css?v=20261218-9" />
+  <link rel="stylesheet" href="css/animations.css?v=20261218-9" />
+  <link rel="stylesheet" href="css/components.css?v=20261218-9" />
+  <link rel="stylesheet" href="css/debug-coords.css?v=20261218-9" />
+</head>
+
+<body>
+  <!-- Contenedor principal centrado tipo lienzo móvil (100% responsive en celular y PC) -->
+  <div id="app-stage" class="app-stage">
+
+    <!-- =========================================================
+         1. PANTALLA DE BIENVENIDA INDEPENDIENTE
+         (Background difuminado distinto + PNG sube tipo parallax +
+         texto escrito "Alonso / está por llegar" + botón al final)
+         ========================================================= -->
+    <section id="welcome-screen" class="welcome-screen" data-coord-section="welcome"
+      aria-label="Pantalla de bienvenida">
+      <div class="png-layer" aria-hidden="true">
+        <div class="png-slot png-slot--bg welcome-bg-anim" data-png-slot="welcome-bg"
+          data-label="PNG Fondo Bienvenida (fondo-bienvenida.png)" style="--x: 50%; --y: 50%; --w: 100%;"></div>
+        <div id="bee-flight" class="bee-flight is-hidden" aria-hidden="true">
+          <svg class="bee-flight-trail" xmlns="http://www.w3.org/2000/svg"></svg>
+          <img class="bee-flight-image" src="assets/images/decorations/abejita.png" alt="" />
+        </div>
+        <div class="png-slot welcome-cloud-left" data-png-slot="welcome-clouds"
+          data-label="PNG Nube Izquierda (nubes-bienvenida.png)" style="--x: 22%; --y: 15%; --w: 38%;"></div>
+        <div class="png-slot welcome-cloud-right" data-png-slot="welcome-clouds-right"
+          data-label="PNG Nube Derecha (nubes-bienvenida.png)" style="--x: 78%; --y: 18%; --w: 45.6%;"></div>
+        <div id="welcome-parallax-slot" class="png-slot png-slot--character welcome-parallax-rise"
+          data-png-slot="welcome-pooh" data-label="PNG Parallax Abajo (pooh-bienvenida.png)"
+          style="--x: 50%; --y: 70%; --w: 132%;"></div>
+      </div>
+
+      <div class="welcome-content">
+        <div class="welcome-typewriter" aria-live="polite">
+          <span class="welcome-prefix font-display" aria-hidden="true">Baby</span>
+          <h1 id="tw-line-1" class="welcome-title font-display" aria-label="Alonso"></h1>
+          <p id="tw-line-2" class="welcome-arrival font-script" aria-label="está por llegar"></p>
+        </div>
+
+        <button id="btn-open-invitation" class="btn-honey welcome-cta-hidden" type="button">
+          <span>Abrir Invitación</span>
+          <span class="btn-icon" aria-hidden="true">🍯</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. MODAL DE NOMBRE (Solo mensaje + input + botoncito al lado)
+         ========================================================= -->
+    <section id="name-gate" class="name-gate is-hidden" data-coord-section="name-gate"
+      aria-label="Ingreso de nombre y apellido">
+      <div class="png-layer" aria-hidden="true">
+        <div class="png-slot png-slot--bg" data-png-slot="gate-bg" data-label="PNG Fondo Modal (fondo-modal-nombre.png)"
+          style="--x: 50%; --y: 50%; --w: 100%;"></div>
+        <div class="png-slot png-slot--floating" data-png-slot="gate-top-deco" data-label="PNG Abejita (abejita.png)"
+          style="--x: 82%; --y: 15%; --w: 24%;"></div>
+        <div class="png-slot" data-png-slot="gate-character" data-label="PNG Modal (personaje-modal.png)"
+          style="--x: 20%; --y: 84%; --w: 32%;"></div>
+      </div>
+
+      <div class="storybook-card name-gate-card">
+        <form id="rsvp-gate-form" class="gate-compact-form" novalidate>
+          <label class="gate-prompt font-display" for="guest-name">
+            Por favor, ingresa tu nombre y apellido
+          </label>
+
+          <div class="gate-inline-row">
+            <input id="guest-name" name="nombre" type="text" class="field-input gate-inline-input"
+              placeholder="Nombre y apellido" autocomplete="name" required maxlength="80" />
+            <button id="btn-submit-gate" class="btn-honey btn-inline" type="submit">
+              Entrar
+            </button>
+          </div>
+
+          <p id="gate-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. INVITACIÓN COMPLETA (Background distinto + Scroll animations)
+         ========================================================= -->
+    <main id="invitation-main" class="invitation-main is-hidden">
+
+      <!-- SECCIÓN 1: HERO -->
+      <section id="sec-hero" class="inv-section inv-hero" data-coord-section="hero">
+        <div class="png-layer" aria-hidden="true">
+          <div class="png-slot hero-balloon-slot" data-png-slot="hero-deco-top"
+            data-label="PNG Globos (globos-hero.png)" style="--x: 50%; --y: 26%; --w: 84%; --hero-balloon-scale: 1;">
+          </div>
+          <div class="png-slot png-slot--character" data-png-slot="hero-pooh"
+            data-label="PNG Pooh Principal (pooh-principal.png)" style="--x: 50%; --y: 80%; --w: 32%;"></div>
+        </div>
+
+        <div class="section-inner" data-scroll-anim="fade-up">
+          <p id="personalized-greeting" class="guest-ribbon is-hidden">¡Hola, invitado especial!</p>
+          <p id="hero-invitation-message" class="hero-invitation-message">
+            Cuando la esperanza brilla más fuerte, nace un arcoíris. Ven a festejar con nosotros este nuevo comienzo con
+            la llegada de
+          </p>
+          <h2 id="baby-name-title" class="hero-name font-display">Alonso Benjamín</h2>
+          <p id="parents-subtitle" class="hero-parents">Con todo el amor de mamá Laura y papá Julio</p>
+        </div>
+        <div class="scroll-hint" aria-hidden="true">
+          <span>Desliza hacia abajo</span>
+          <span class="scroll-arrow">↓</span>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2: CUENTA REGRESIVA -->
+      <section id="sec-countdown" class="inv-section inv-countdown" data-coord-section="countdown">
+        <svg class="countdown-bee-trail" aria-hidden="true"></svg>
+        <div class="png-slot countdown-bee-slot" data-png-slot="countdown-bee" data-label="PNG Abejita (abejita.png)"
+          data-scroll-label="Abeja countdown" data-scroll-x="50" data-scroll-enter="-35" data-scroll-exit="67.8"
+          data-scroll-page-exit="26" style="--x: 50%; --y: 17%; --w: 22%;"></div>
+        <div class="png-slot honey-jar-slot" data-png-slot="countdown-honey" data-label="PNG Miel (tarro-miel.png)"
+          data-scroll-label="Tarro de miel" data-scroll-x="82" data-scroll-enter="92" data-scroll-exit="22"
+          style="--x: 82%; --y: 62%; --w: 44%;"></div>
+
+        <div class="section-inner storybook-card" data-scroll-anim="zoom-fade">
+          <p class="eyebrow">¿Cuándo y dónde?</p>
+          <h3 class="section-heading font-display">Detalles del Evento</h3>
+
+          <ul class="details-list">
+            <li>
+              <span class="detail-icon">📅</span>
+              <div>
+                <strong>Fecha</strong>
+                <p id="event-date-text">Sábado, 30 de enero de 2027</p>
+              </div>
+            </li>
+            <li>
+              <span class="detail-icon">⏰</span>
+              <div>
+                <strong>Hora</strong>
+                <p id="event-time-text">15h00 PM</p>
+              </div>
+            </li>
+            <li>
+              <span class="detail-icon">📍</span>
+              <div>
+                <strong>Lugar</strong>
+                <p id="event-place-text">Eventos Mundo Fiesta</p>
+                <small id="event-address-text">C. 15C N-E, Dr. Miguel Ángel Jijón Terán, 090513 Guayaquil</small>
+              </div>
+            </li>
+          </ul>
+
+          <a id="event-map-link" class="btn-honey" href="https://maps.app.goo.gl/gNMX24cyjcGzUSPo9?g_st=aw"
+            target="_blank" rel="noopener noreferrer">
+            Ver Ubicación en Mapa
+          </a>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3: REGALOS -->
+      <section id="sec-gifts" class="inv-section inv-gifts" data-coord-section="gifts">
+        <div class="png-layer" aria-hidden="true">
+          <div class="png-slot" data-png-slot="gifts-deco" data-label="PNG Regalos (regalos-deco.png)"
+            style="--x: 20%; --y: 18%; --w: 28%;"></div>
+        </div>
+
+        <div class="section-inner storybook-card" data-scroll-anim="slide-right">
+          <p class="eyebrow">Detalles especiales</p>
+          <h3 class="section-heading font-display">Obsequios</h3>
+          <p class="card-desc">
+            Tu presencia es nuestro mejor regalo. Si deseas tener un detalle, agradecemos en sobre cerrado 🤗
+          </p>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 5: ESTADO DE ASISTENCIA + BUENOS DESEOS -->
+      <section id="sec-rsvp" class="inv-section inv-rsvp" data-coord-section="rsvp">
+        <div class="png-layer" aria-hidden="true">
+          <div class="png-slot" data-png-slot="rsvp-pooh" data-label="PNG Despedida (pooh-despedida.png)"
+            style="--x: 50%; --y: 88%; --w: 44%;"></div>
+        </div>
+
+        <div class="section-inner storybook-card" data-scroll-anim="fade-up">
+          <p class="eyebrow">Tu asistencia</p>
+          <h3 class="section-heading font-display">Confirmación</h3>
+          <p id="rsvp-status-summary" class="card-desc">
+            Estado actual: Asistiré
+          </p>
+
+          <div class="status-switch-row" role="group" aria-label="Cambiar estado de asistencia">
+            <button id="btn-status-yes" type="button" class="status-btn is-active">
+              ¡Sí, asistiré! 🎈
+            </button>
+            <button id="btn-status-no" type="button" class="status-btn">
+              No podré asistir 💛
+            </button>
+          </div>
+          <p id="status-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+
+          <hr class="card-divider" />
+
+          <h4 class="wish-subheading font-display">Buenos deseos para Alonso Benjamín</h4>
+          <form id="wish-form" class="rsvp-form" novalidate>
+            <label class="field-label" for="wish-name">Tu nombre</label>
+            <input id="wish-name" name="nombre" type="text" class="field-input" placeholder="Tu nombre y apellido"
+              required />
+
+            <label class="field-label" for="wish-message">Mensaje para el bebé</label>
+            <textarea id="wish-message" name="mensaje" rows="3" class="field-input"
+              placeholder="¡Mucho amor y bendiciones para Alonso Benjamín!" maxlength="300"></textarea>
+
+            <p id="wish-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+
+            <button class="btn-honey btn-full" type="submit">
+              Enviar Buenos Deseos 💛
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- FOOTER CON OPCIÓN SÚPER PEQUEÑA "salir" -->
+      <footer class="inv-footer" data-coord-section="footer">
+        <p class="font-display">¡Te esperamos con mucho cariño!</p>
+        <small>Baby Shower de Alonso Benjamín — Temática Winnie Pooh Baby</small>
+        <div class="exit-row">
+          <button id="btn-logout" class="btn-exit-tiny" type="button">salir</button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="scroll-frosted-edge" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       MODO COORDENADAS (Se desactiva fácil en js/config.js)
+       ========================================================= -->
+  <aside id="coord-hud" class="coord-hud is-hidden" aria-label="Inspector de coordenadas">
+    <div class="coord-hud-header">
+      <strong>📍 Modo Coordenadas</strong>
+      <div class="coord-hud-actions">
+        <button id="coord-toggle-grid" type="button" class="coord-btn">Cuadrícula</button>
+        <button id="coord-toggle-slots" type="button" class="coord-btn">PNGs</button>
+        <button id="coord-minimize" type="button" class="coord-btn">_</button>
+      </div>
+    </div>
+    <div id="coord-hud-body" class="coord-hud-body">
+      <p id="coord-readout" class="coord-readout">
+        Toca o pasa el cursor sobre cualquier sección para ver X% / Y%.
+      </p>
+      <p id="coord-scroll-readout" class="coord-scroll-readout">
+        Desplazamiento: 0% · sección: - · x: 50.0% · y: 0.0%
+      </p>
+      <p id="coord-scroll-targets" class="coord-scroll-readout"></p>
+      <div class="coord-copy-row">
+        <code id="coord-snippet">sección: - | x: 0% | y: 0%</code>
+        <button id="coord-copy-btn" type="button" class="coord-btn coord-btn--primary">Copiar</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Scripts de la aplicación -->
+  <script type="module" src="js/main.js?v=20261218-11"></script>
+</body>
+
+</html>
