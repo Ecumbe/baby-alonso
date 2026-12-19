@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS public.invitados (
   nombre_normalizado TEXT GENERATED ALWAYS AS (
     lower(trim(regexp_replace(nombre, '\s+', ' ', 'g')))
   ) STORED,
-  asistira BOOLEAN NOT NULL DEFAULT true,
+  asistira BOOLEAN DEFAULT NULL,
   acompanantes INTEGER NOT NULL DEFAULT 1 CHECK (acompanantes >= 0 AND acompanantes <= 20),
   mensaje TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
@@ -18,6 +18,11 @@ CREATE TABLE IF NOT EXISTS public.invitados (
 
 CREATE UNIQUE INDEX IF NOT EXISTS idx_invitados_nombre_normalizado
   ON public.invitados (nombre_normalizado);
+
+-- Permite que una invitación nueva quede pendiente hasta que la persona responda.
+ALTER TABLE public.invitados ALTER COLUMN asistira DROP NOT NULL;
+ALTER TABLE public.invitados ALTER COLUMN asistira DROP DEFAULT;
+ALTER TABLE public.invitados ALTER COLUMN asistira SET DEFAULT NULL;
 
 -- 2. Tabla de buenos deseos para el bebé
 CREATE TABLE IF NOT EXISTS public.mensajes_bebe (
@@ -40,7 +45,7 @@ ALTER TABLE public.mensajes_bebe ENABLE ROW LEVEL SECURITY;
 -- 4. Permisos explícitos para la Data API
 GRANT USAGE ON SCHEMA public TO anon, authenticated;
 GRANT SELECT, INSERT, UPDATE ON TABLE public.invitados TO anon, authenticated;
-GRANT INSERT ON TABLE public.mensajes_bebe TO anon, authenticated;
+GRANT SELECT, INSERT ON TABLE public.mensajes_bebe TO anon, authenticated;
 
 -- 5. Políticas RLS
 -- Solo permite registrar si escribió nombre y apellido (mínimo 2 palabras)
@@ -78,3 +83,10 @@ CREATE POLICY "Permitir insertar mensajes publicos"
   FOR INSERT
   TO anon, authenticated
   WITH CHECK (char_length(trim(nombre)) >= 2 AND char_length(trim(mensaje)) >= 2);
+
+DROP POLICY IF EXISTS "Permitir consultar mensajes para reporte" ON public.mensajes_bebe;
+CREATE POLICY "Permitir consultar mensajes para reporte"
+  ON public.mensajes_bebe
+  FOR SELECT
+  TO anon, authenticated
+  USING (true);

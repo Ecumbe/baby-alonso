@@ -254,6 +254,13 @@
 
 .inv-rsvp {
   background: rgba(253, 248, 238, 0.38);
+  gap: 1.1rem;
+}
+
+.rsvp-sticker-slot,
+.rsvp-wish-pooh-slot {
+  z-index: 4;
+  pointer-events: none;
 }
 
 .guest-ribbon {

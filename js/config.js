@@ -52,5 +52,7 @@ export const CONFIG = {
     'gifts-deco': 'assets/images/decorations/regalos-deco.png',
     'gifts-ui': 'assets/images/decorations/ui.png',
     'rsvp-pooh': 'assets/images/characters/pooh-despedida.png',
+    'rsvp-sticker': 'assets/images/decorations/asistencia.png',
+    'rsvp-wish-pooh': 'assets/images/decorations/pooh.png',
   },
 };

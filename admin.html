@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administración | Baby Alonso</title>
+  <link rel="stylesheet" href="css/admin.css?v=20261219-1" />
+</head>
+<body>
+  <main class="admin-page">
+    <header class="admin-header">
+      <div>
+        <p class="admin-eyebrow">Baby Shower de Alonso</p>
+        <h1>Registro de invitados</h1>
+      </div>
+      <div class="admin-actions">
+        <button id="btn-export" type="button" disabled>Descargar para Excel</button>
+        <button id="btn-refresh" type="button">Actualizar</button>
+        <a href="./">Volver a la invitación</a>
+      </div>
+    </header>
+
+    <p id="admin-message" class="admin-message" role="status">Cargando invitados…</p>
+
+    <section class="admin-stats" aria-label="Resumen de asistencia">
+      <article><span>Invitados registrados</span><strong id="count-total">—</strong></article>
+      <article><span>Asistirán</span><strong id="count-yes">—</strong></article>
+      <article><span>No asistirán</span><strong id="count-no">—</strong></article>
+      <article><span>Pendientes</span><strong id="count-pending">—</strong></article>
+    </section>
+
+    <section class="admin-table-wrap" aria-label="Listado completo">
+      <table>
+        <thead>
+          <tr>
+            <th>Invitado</th>
+            <th>Asistencia</th>
+            <th>Acompañantes</th>
+            <th>Fecha de registro</th>
+            <th>Mensajes</th>
+          </tr>
+        </thead>
+        <tbody id="guest-rows"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script type="module" src="js/admin.js?v=20261219-2"></script>
+</body>
+</html>

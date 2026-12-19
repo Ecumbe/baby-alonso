@@ -19,8 +19,8 @@
   <link rel="stylesheet" href="css/variables.css?v=20261218-9" />
   <link rel="stylesheet" href="css/fonts.css?v=20261218-9" />
   <link rel="stylesheet" href="css/base.css?v=20261218-9" />
-  <link rel="stylesheet" href="css/animations.css?v=20261218-12" />
-  <link rel="stylesheet" href="css/components.css?v=20261218-11" />
+  <link rel="stylesheet" href="css/animations.css?v=20261219-1" />
+  <link rel="stylesheet" href="css/components.css?v=20261219-2" />
   <link rel="stylesheet" href="css/debug-coords.css?v=20261218-9" />
 </head>
 
@@ -184,8 +184,9 @@
         </div>
 
         <div class="section-inner storybook-card" data-scroll-anim="slide-right">
-          <p class="eyebrow">Detalles especiales</p>
-          <h3 class="section-heading font-display">Obsequios</h3>
+          <p class="eyebrow"></p>
+          <h3 class="section-heading font-display">Detalles especiales
+          </h3>
           <p class="card-desc">
             Tu presencia es nuestro mejor regalo. Si deseas tener un detalle, agradecemos en sobre cerrado 🤗
           </p>
@@ -199,34 +200,37 @@
             style="--x: 50%; --y: 88%; --w: 44%;"></div>
         </div>
 
-        <div class="section-inner storybook-card" data-scroll-anim="fade-up">
+        <div class="section-inner storybook-card rsvp-card" data-scroll-anim="fade-up">
+          <div class="png-slot rsvp-sticker-slot" data-png-slot="rsvp-sticker"
+            data-label="Sticker de asistencia" style="--x: 90%; --y: 10%; --w: 25.5%;"></div>
           <p class="eyebrow">Tu asistencia</p>
           <h3 class="section-heading font-display">Confirmación</h3>
           <p id="rsvp-status-summary" class="card-desc">
-            Estado actual: Asistiré
+            Selecciona si asistirás al baby shower.
           </p>
 
           <div class="status-switch-row" role="group" aria-label="Cambiar estado de asistencia">
-            <button id="btn-status-yes" type="button" class="status-btn is-active">
+            <button id="btn-status-yes" type="button" class="status-btn" aria-pressed="false">
               ¡Sí, asistiré! 🎈
             </button>
-            <button id="btn-status-no" type="button" class="status-btn">
+            <button id="btn-status-no" type="button" class="status-btn" aria-pressed="false">
               No podré asistir 💛
             </button>
           </div>
           <p id="status-feedback" class="form-feedback" role="status" aria-live="polite"></p>
 
-          <hr class="card-divider" />
+        </div>
 
+        <div class="section-inner storybook-card rsvp-card rsvp-wishes-card" data-scroll-anim="fade-up">
+          <div class="png-slot rsvp-wish-pooh-slot" data-png-slot="rsvp-wish-pooh"
+            data-label="Pooh en buenos deseos" style="--x: 9%; --y: 80%; --w: 36%;"></div>
           <h4 class="wish-subheading font-display">Buenos deseos para Alonso Benjamín</h4>
           <form id="wish-form" class="rsvp-form" novalidate>
-            <label class="field-label" for="wish-name">Tu nombre</label>
-            <input id="wish-name" name="nombre" type="text" class="field-input" placeholder="Tu nombre y apellido"
-              required />
+            <input id="wish-name" name="nombre" type="hidden" />
 
-            <label class="field-label" for="wish-message">Mensaje para el bebé</label>
+            <label class="field-label" for="wish-message">Deja tu mensaje</label>
             <textarea id="wish-message" name="mensaje" rows="3" class="field-input"
-              placeholder="¡Mucho amor y bendiciones para Alonso Benjamín!" maxlength="300"></textarea>
+              placeholder="Escribe aquí tus buenos deseos para Alonso Benjamín" maxlength="300"></textarea>
 
             <p id="wish-feedback" class="form-feedback" role="status" aria-live="polite"></p>
 
@@ -240,8 +244,9 @@
       <!-- FOOTER CON OPCIÓN SÚPER PEQUEÑA "salir" -->
       <footer class="inv-footer" data-coord-section="footer">
         <p class="font-display">¡Te esperamos con mucho cariño!</p>
-        <small>Baby Shower de Alonso Benjamín — Temática Winnie Pooh Baby</small>
+        <small>Baby Shower de Alonso Benjamín</small>
         <div class="exit-row">
+          <button id="btn-admin-open" class="btn-exit-tiny is-hidden" type="button">Ver administración</button>
           <button id="btn-logout" class="btn-exit-tiny" type="button">salir</button>
         </div>
       </footer>
@@ -278,7 +283,7 @@
   </aside>
 
   <!-- Scripts de la aplicación -->
-  <script type="module" src="js/main.js?v=20261218-12"></script>
+  <script type="module" src="js/main.js?v=20261219-2"></script>
 </body>
 
 </html>

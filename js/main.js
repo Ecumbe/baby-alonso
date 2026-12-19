@@ -1,8 +1,8 @@
-import { CONFIG } from './config.js?v=20261218-10';
-import { initWelcomeFlow } from './welcome.js?v=20261218-9';
+import { CONFIG } from './config.js?v=20261219-2';
+import { initWelcomeFlow } from './welcome.js?v=20261219-2';
 import { initScrollAnimations, refreshScrollAnimations } from './scroll-animations.js?v=20261218-9';
 import { initDebugCoords } from './debug-coords.js?v=20261218-9';
-import { saveGuestWish } from './supabase-client.js?v=20261218-9';
+import { saveGuestWish } from './supabase-client.js?v=20261219-1';
 import { initBeeFlight } from './bee-flight.js?v=20261218-9';
 
 function applyEventContent() {
@@ -75,12 +75,12 @@ function initWishForm() {
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const nombre = nameInput?.value.trim() || '';
+    const nombre = nameInput?.value.trim() || 'Invitado';
     const mensaje = msgInput?.value.trim() || '';
 
-    if (nombre.length < 2 || mensaje.length < 2) {
+    if (mensaje.length < 2) {
       if (feedback) {
-        feedback.textContent = 'Escribe tu nombre y un mensaje para Alonso Benjamín.';
+        feedback.textContent = 'Escribe un mensaje para Alonso Benjamín.';
         feedback.className = 'form-feedback is-error';
       }
       return;

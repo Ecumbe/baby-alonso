@@ -1,9 +1,9 @@
-import { CONFIG } from './config.js?v=20261218-9';
+import { CONFIG } from './config.js?v=20261219-1';
 import {
   findOrRegisterGuest,
   updateAttendanceStatus,
   validateFullName,
-} from './supabase-client.js?v=20261218-9';
+} from './supabase-client.js?v=20261219-1';
 
 const SESSION_KEY = 'pooh_allonso_guest_session';
 
@@ -137,19 +137,24 @@ export function initWelcomeFlow({ onEnterInvitation }) {
   const btnStatusNo = document.getElementById('btn-status-no');
   const statusFeedback = document.getElementById('status-feedback');
   const btnLogout = document.getElementById('btn-logout');
+  const btnAdminOpen = document.getElementById('btn-admin-open');
 
   // La sesión persiste al recargar; solo el botón "salir" la elimina.
   let currentGuest = getSavedSession();
 
   function renderAttendanceStatus(asistira) {
-    const attends = Boolean(asistira);
+    const status = asistira === true ? true : asistira === false ? false : null;
     if (statusSummary) {
-      statusSummary.textContent = attends
+      statusSummary.textContent = status === true
         ? 'Estado actual: ¡Sí, asistiré! 🎈'
-        : 'Estado actual: No podré asistir 💛';
+        : status === false
+          ? 'Estado actual: No podré asistir 💛'
+          : 'Selecciona si asistirás al baby shower.';
     }
-    btnStatusYes?.classList.toggle('is-active', attends);
-    btnStatusNo?.classList.toggle('is-active', !attends);
+    btnStatusYes?.classList.toggle('is-active', status === true);
+    btnStatusNo?.classList.toggle('is-active', status === false);
+    btnStatusYes?.setAttribute('aria-pressed', String(status === true));
+    btnStatusNo?.setAttribute('aria-pressed', String(status === false));
   }
 
   function showInvitation(guest) {
@@ -159,6 +164,7 @@ export function initWelcomeFlow({ onEnterInvitation }) {
     nameGate?.classList.add('is-hidden');
     invitationMain?.classList.remove('is-hidden');
     invitationMain?.classList.add('is-entering');
+    btnAdminOpen?.classList.toggle('is-hidden', !guest.admin);
     renderAttendanceStatus(guest.asistira);
     window.scrollTo({ top: 0, behavior: 'instant' });
     onEnterInvitation?.(guest);
@@ -167,6 +173,7 @@ export function initWelcomeFlow({ onEnterInvitation }) {
   function showNameGate() {
     welcomeScreen?.classList.add('is-hidden');
     invitationMain?.classList.add('is-hidden');
+    btnAdminOpen?.classList.add('is-hidden');
     nameGate?.classList.remove('is-hidden');
     nameGate?.classList.add('is-entering');
     setFeedback(feedbackEl, '', '');
@@ -249,7 +256,20 @@ export function initWelcomeFlow({ onEnterInvitation }) {
   // Reglas 6 y 9: Mínimo nombre y apellido; si ya existe en Supabase no duplica ni modifica
   gateForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const validation = validateFullName(guestNameInput?.value || '');
+    const enteredName = String(guestNameInput?.value || '').trim().replace(/\s+/g, ' ');
+    if (enteredName.toLocaleLowerCase('es') === 'administrador') {
+      showInvitation({
+        id: null,
+        nombre: 'Administrador',
+        nombre_normalizado: 'administrador',
+        asistira: null,
+        acompanantes: 0,
+        admin: true,
+      });
+      return;
+    }
+
+    const validation = validateFullName(enteredName);
 
     if (!validation.valid) {
       setFeedback(feedbackEl, validation.error, 'error');
@@ -279,7 +299,8 @@ export function initWelcomeFlow({ onEnterInvitation }) {
   // Cambio de estado dentro de la invitación (solo actualiza Supabase si realmente cambió)
   async function handleStatusChange(newAsistira) {
     if (!currentGuest) return;
-    if (Boolean(currentGuest.asistira) === Boolean(newAsistira)) return;
+    const nextStatus = currentGuest.asistira === newAsistira ? null : newAsistira;
+    if (currentGuest.asistira === nextStatus) return;
 
     if (btnStatusYes) btnStatusYes.disabled = true;
     if (btnStatusNo) btnStatusNo.disabled = true;
@@ -289,27 +310,41 @@ export function initWelcomeFlow({ onEnterInvitation }) {
       id: currentGuest.id,
       nombreNormalizado: currentGuest.nombre_normalizado,
       currentAsistira: currentGuest.asistira,
-      newAsistira,
+      newAsistira: nextStatus,
     });
 
     if (btnStatusYes) btnStatusYes.disabled = false;
     if (btnStatusNo) btnStatusNo.disabled = false;
 
     if (!res.ok) {
-      setFeedback(statusFeedback, 'Error al actualizar en Supabase.', 'error');
+      const nullNotAllowed = nextStatus === null && res.error?.code === '23502';
+      setFeedback(
+        statusFeedback,
+        nullNotAllowed
+          ? 'Aplica la migración de asistencia en Supabase para poder quitar una respuesta.'
+          : 'No se pudo actualizar la asistencia en Supabase.',
+        'error'
+      );
       return;
     }
 
     currentGuest = res.guest
       ? res.guest
-      : { ...currentGuest, asistira: Boolean(newAsistira) };
+      : { ...currentGuest, asistira: nextStatus };
     saveSession(currentGuest);
     renderAttendanceStatus(currentGuest.asistira);
-    setFeedback(statusFeedback, '¡Estado actualizado correctamente!', 'success');
+    if (nextStatus !== null) {
+      showAttendanceEffect(nextStatus);
+    }
+    setFeedback(statusFeedback, '', '');
   }
 
   btnStatusYes?.addEventListener('click', () => handleStatusChange(true));
   btnStatusNo?.addEventListener('click', () => handleStatusChange(false));
+
+  btnAdminOpen?.addEventListener('click', () => {
+    if (currentGuest?.admin) window.open('admin.html', '_blank', 'noopener');
+  });
 
   // Regla 9: Botón pequeño "salir" al final de la invitación -> regresa a la pantalla de bienvenida
   btnLogout?.addEventListener('click', () => {
@@ -326,4 +361,38 @@ function setFeedback(el, text, type) {
   el.classList.remove('is-success', 'is-error');
   if (type === 'success') el.classList.add('is-success');
   if (type === 'error') el.classList.add('is-error');
+}
+
+function showAttendanceEffect(attends) {
+  document.querySelector('.attendance-confetti-layer, .attendance-sad-overlay')?.remove();
+
+  if (attends) {
+    const layer = document.createElement('div');
+    layer.className = 'attendance-confetti-layer';
+    layer.setAttribute('aria-hidden', 'true');
+    const colors = ['#f5c84c', '#ee7893', '#7bb9d2', '#91b984', '#b39ad5'];
+
+    for (let i = 0; i < 96; i += 1) {
+      const piece = document.createElement('span');
+      piece.className = 'attendance-confetti-piece';
+      piece.style.left = `${Math.random() * 100}%`;
+      piece.style.setProperty('--confetti-color', colors[i % colors.length]);
+      piece.style.setProperty('--confetti-delay', `${Math.random() * 0.9}s`);
+      piece.style.setProperty('--confetti-duration', `${2.4 + Math.random() * 1.8}s`);
+      piece.style.setProperty('--confetti-drift', `${Math.round(Math.random() * 150 - 75)}px`);
+      layer.appendChild(piece);
+    }
+
+    document.body.appendChild(layer);
+    window.setTimeout(() => layer.remove(), 5200);
+    return;
+  }
+
+  const overlay = document.createElement('div');
+  overlay.className = 'attendance-sad-overlay';
+  overlay.setAttribute('role', 'status');
+  overlay.setAttribute('aria-label', 'Respuesta: no podrá asistir');
+  overlay.textContent = '😢';
+  document.body.appendChild(overlay);
+  window.setTimeout(() => overlay.remove(), 2200);
 }

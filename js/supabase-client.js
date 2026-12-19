@@ -1,5 +1,5 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-import { CONFIG } from './config.js?v=20261218-9';
+import { CONFIG } from './config.js?v=20261219-1';
 
 let supabase = null;
 
@@ -52,7 +52,7 @@ export function validateFullName(raw) {
 /**
  * Busca si el nombre ya existe en Supabase.
  * - Si ya existe: NO inserta ni modifica nada, devuelve sus datos actuales.
- * - Si no existe: lo registra con asistira = true por defecto.
+ * - Si no existe: lo registra pendiente hasta que indique su asistencia.
  */
 export async function findOrRegisterGuest(rawName) {
   const cleanName = cleanFullName(rawName);
@@ -68,7 +68,7 @@ export async function findOrRegisterGuest(rawName) {
         id: null,
         nombre: cleanName,
         nombre_normalizado: normalized,
-        asistira: true,
+        asistira: null,
       },
     };
   }
@@ -97,7 +97,7 @@ export async function findOrRegisterGuest(rawName) {
   // 2. Insertar solo si no existía previamente
   const { data: inserted, error: insertErr } = await client
     .from('invitados')
-    .insert([{ nombre: cleanName, asistira: true, acompanantes: 1 }])
+    .insert([{ nombre: cleanName, asistira: null, acompanantes: 1 }])
     .select('id, nombre, nombre_normalizado, asistira, acompanantes')
     .single();
 
@@ -129,7 +129,7 @@ export async function findOrRegisterGuest(rawName) {
  * Actualiza el estado de asistencia en Supabase SOLO si cambió respecto al estado actual.
  */
 export async function updateAttendanceStatus({ id, nombreNormalizado, currentAsistira, newAsistira }) {
-  if (Boolean(currentAsistira) === Boolean(newAsistira)) {
+  if (currentAsistira === newAsistira) {
     return { ok: true, unchanged: true };
   }
 
@@ -139,13 +139,13 @@ export async function updateAttendanceStatus({ id, nombreNormalizado, currentAsi
       ok: true,
       offlineDemo: true,
       unchanged: false,
-      asistira: Boolean(newAsistira),
+      asistira: newAsistira,
     };
   }
 
   let query = client
     .from('invitados')
-    .update({ asistira: Boolean(newAsistira) });
+    .update({ asistira: newAsistira });
 
   if (id) {
     query = query.eq('id', id);
@@ -185,4 +185,30 @@ export async function saveGuestWish({ nombre, mensaje }) {
   }
 
   return { ok: true, offlineDemo: false };
+}
+
+export async function fetchAdminRecords() {
+  const client = getClient();
+  if (!client) return { ok: false, error: new Error('Supabase no está configurado.') };
+
+  const [guestsResult, wishesResult] = await Promise.all([
+    client
+      .from('invitados')
+      .select('id, nombre, asistira, acompanantes, mensaje, created_at')
+      .order('created_at', { ascending: false }),
+    client
+      .from('mensajes_bebe')
+      .select('id, nombre, mensaje, created_at')
+      .order('created_at', { ascending: false }),
+  ]);
+
+  if (guestsResult.error || wishesResult.error) {
+    return { ok: false, error: guestsResult.error || wishesResult.error };
+  }
+
+  return {
+    ok: true,
+    guests: guestsResult.data || [],
+    wishes: wishesResult.data || [],
+  };
 }

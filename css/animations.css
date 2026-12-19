@@ -588,3 +588,63 @@
   84% { transform: translateY(2px) scale(0.97); }
   100% { opacity: 1; transform: translateY(0) scale(1); }
 }
+
+.attendance-confetti-layer,
+.attendance-sad-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+}
+
+.attendance-confetti-layer {
+  overflow: hidden;
+}
+
+.attendance-confetti-piece {
+  position: absolute;
+  top: -16px;
+  width: 8px;
+  height: 13px;
+  border-radius: 2px;
+  background: var(--confetti-color);
+  animation: attendanceConfettiFall var(--confetti-duration) linear var(--confetti-delay) forwards;
+}
+
+@keyframes attendanceConfettiFall {
+  to { transform: translate3d(var(--confetti-drift), 110vh, 0) rotate(760deg); }
+}
+
+.attendance-sad-overlay {
+  display: grid;
+  place-items: center;
+  font-size: clamp(5rem, 22vw, 9rem);
+  animation: sadEmojiPop 2.2s ease both;
+}
+
+@keyframes sadEmojiPop {
+  0% { opacity: 0; transform: scale(0.4) translateY(24px); }
+  22% { opacity: 1; transform: scale(1.12) translateY(0); }
+  34% { transform: scale(1); }
+  78% { opacity: 1; }
+  100% { opacity: 0; transform: scale(0.92) translateY(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .attendance-confetti-piece,
+  .attendance-sad-overlay {
+    animation-duration: 0.01ms !important;
+  }
+}
+
+.rsvp-sticker-slot img {
+  filter: drop-shadow(0 4px 7px rgba(75, 50, 25, 0.18));
+  transform: rotate(-10deg);
+  animation: rsvpStickerFloat 3.6s ease-in-out infinite;
+}
+
+@keyframes rsvpStickerFloat {
+  0%,
+  100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
