@@ -1,7 +1,7 @@
 import { CONFIG } from './config.js?v=20261219-3';
-import { initWelcomeFlow } from './welcome.js?v=20261219-4';
+import { initWelcomeFlow } from './welcome.js?v=20261219-5';
 import { initScrollAnimations, refreshScrollAnimations } from './scroll-animations.js?v=20261218-9';
-import { saveGuestWish } from './supabase-client.js?v=20261219-1';
+import { saveGuestWish } from './supabase-client.js?v=20261219-2';
 import { initBeeFlight } from './bee-flight.js?v=20261218-9';
 
 function applyEventContent() {

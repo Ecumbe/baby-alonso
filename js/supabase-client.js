@@ -143,19 +143,25 @@ export async function updateAttendanceStatus({ id, nombreNormalizado, currentAsi
     };
   }
 
-  let query = client
+  const updateGuest = async (column, value) => client
     .from('invitados')
-    .update({ asistira: newAsistira });
+    .update({ asistira: newAsistira })
+    .eq(column, value)
+    .select('id, nombre, nombre_normalizado, asistira, acompanantes')
+    .maybeSingle();
 
-  if (id) {
-    query = query.eq('id', id);
-  } else {
-    query = query.eq('nombre_normalizado', nombreNormalizado);
+  let { data, error } = id
+    ? await updateGuest('id', id)
+    : await updateGuest('nombre_normalizado', nombreNormalizado);
+
+  // El id de una sesión guardada puede quedar obsoleto si el registro se recreó.
+  if (!error && !data && id && nombreNormalizado) {
+    ({ data, error } = await updateGuest('nombre_normalizado', nombreNormalizado));
   }
 
-  const { data, error } = await query
-    .select('id, nombre, nombre_normalizado, asistira, acompanantes')
-    .single();
+  if (!error && !data) {
+    error = { code: 'GUEST_NOT_FOUND', message: 'No existe un invitado asociado a esta sesión.' };
+  }
 
   if (error) {
     console.error('[Supabase] Error al actualizar asistencia:', error);

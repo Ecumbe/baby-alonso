@@ -3,7 +3,7 @@ import {
   findOrRegisterGuest,
   updateAttendanceStatus,
   validateFullName,
-} from './supabase-client.js?v=20261219-1';
+} from './supabase-client.js?v=20261219-2';
 
 const SESSION_KEY = 'pooh_allonso_guest_session';
 
@@ -165,7 +165,13 @@ export function initWelcomeFlow({ onEnterInvitation }) {
     invitationMain?.classList.remove('is-hidden');
     invitationMain?.classList.add('is-entering');
     btnAdminOpen?.classList.toggle('is-hidden', !guest.admin);
-    renderAttendanceStatus(guest.asistira);
+    const attendanceControls = document.querySelector('.status-switch-row');
+    attendanceControls?.classList.toggle('is-hidden', Boolean(guest.admin));
+    if (guest.admin && statusSummary) {
+      statusSummary.textContent = 'La sesión de administrador no tiene una asistencia asociada.';
+    } else {
+      renderAttendanceStatus(guest.asistira);
+    }
     window.scrollTo({ top: 0, behavior: 'instant' });
     onEnterInvitation?.(guest);
   }
@@ -322,11 +328,16 @@ export function initWelcomeFlow({ onEnterInvitation }) {
 
     if (!res.ok) {
       const nullNotAllowed = nextStatus === null && res.error?.code === '23502';
+      const errorText = nullNotAllowed
+        ? 'Aplica la migración de asistencia en Supabase para poder quitar una respuesta.'
+        : res.error?.code === 'GUEST_NOT_FOUND'
+          ? 'No encontramos este registro. Presiona salir y vuelve a ingresar tu nombre.'
+          : res.error?.code === '42501'
+            ? 'Supabase bloqueó la actualización. Revisa el permiso UPDATE y su política RLS para invitados.'
+            : `No se pudo actualizar en Supabase${res.error?.code ? ` (${res.error.code})` : ''}.`;
       setFeedback(
         statusFeedback,
-        nullNotAllowed
-          ? 'Aplica la migración de asistencia en Supabase para poder quitar una respuesta.'
-          : 'No se pudo actualizar la asistencia en Supabase.',
+        errorText,
         'error'
       );
       return;
