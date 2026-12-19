@@ -507,3 +507,84 @@
   opacity: 0;
   transform: translateY(34px) scale(0.96);
 }
+
+/* La ilustración de regalos entra desde la izquierda y sale por ese mismo lado. */
+#sec-gifts .gifts-deco-slot[data-scroll-anim] {
+  opacity: 0;
+  filter: blur(2px);
+  transform: translate(-50%, -50%);
+  transition:
+    opacity 0.8s ease,
+    filter 0.8s ease;
+  will-change: opacity;
+}
+
+#sec-gifts .gifts-deco-slot[data-scroll-anim].is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate(-50%, -50%);
+}
+
+#sec-gifts .gifts-deco-slot[data-scroll-anim].is-exiting-top,
+#sec-gifts .gifts-deco-slot[data-scroll-anim].is-exiting-bottom {
+  opacity: 0;
+  filter: blur(2px);
+  transform: translate(-50%, -50%);
+}
+
+#sec-gifts .gifts-deco-slot img {
+  transform: translateX(-110vw) scale(0.96);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+#sec-gifts .gifts-deco-slot.is-visible img {
+  transform: translateX(0) scale(1);
+  animation: giftsDecoFloat 3.8s ease-in-out infinite;
+}
+
+#sec-gifts .gifts-deco-slot.is-exiting-top img,
+#sec-gifts .gifts-deco-slot.is-exiting-bottom img {
+  animation: none;
+  transform: translateX(-110vw) scale(0.96);
+}
+
+@keyframes giftsDecoFloat {
+  0%,
+  100% { translate: 0 0; rotate: -1deg; scale: 1; }
+  50% { translate: 0 -6px; rotate: 1deg; scale: 1.025; }
+}
+
+#sec-gifts .gifts-ui-slot[data-scroll-anim] {
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.35s ease;
+}
+
+#sec-gifts .gifts-ui-slot[data-scroll-anim].is-visible {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+#sec-gifts .gifts-ui-slot[data-scroll-anim].is-exiting-top,
+#sec-gifts .gifts-ui-slot[data-scroll-anim].is-exiting-bottom {
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+
+#sec-gifts .gifts-ui-slot img {
+  opacity: 0;
+  transform: translateY(64px) scale(0.68);
+  transform-origin: center bottom;
+}
+
+#sec-gifts .gifts-ui-slot.is-visible img {
+  animation: uiBoomFromBottom 0.82s cubic-bezier(0.2, 0.85, 0.3, 1.15) both;
+}
+
+@keyframes uiBoomFromBottom {
+  0% { opacity: 0; transform: translateY(64px) scale(0.68); }
+  68% { opacity: 1; transform: translateY(-7px) scale(1.1); }
+  84% { transform: translateY(2px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}

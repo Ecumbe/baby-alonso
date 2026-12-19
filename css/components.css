@@ -244,6 +244,14 @@
   background: rgba(255, 247, 242, 0.34);
 }
 
+.inv-gifts .section-inner {
+  top: -8vh;
+}
+
+.inv-gifts .png-layer {
+  z-index: calc(var(--z-content) + 1);
+}
+
 .inv-rsvp {
   background: rgba(253, 248, 238, 0.38);
 }

@@ -50,6 +50,7 @@ export const CONFIG = {
     'details-bg': 'assets/images/backgrounds/fondo-detalles.png',
     'details-friend': 'assets/images/characters/amigos-detalles.png',
     'gifts-deco': 'assets/images/decorations/regalos-deco.png',
+    'gifts-ui': 'assets/images/decorations/ui.png',
     'rsvp-pooh': 'assets/images/characters/pooh-despedida.png',
   },
 };
