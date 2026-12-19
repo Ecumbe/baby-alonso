@@ -4,6 +4,7 @@ const SESSION_KEY = 'pooh_allonso_guest_session';
 const message = document.getElementById('admin-message');
 const rows = document.getElementById('guest-rows');
 const exportButton = document.getElementById('btn-export');
+const guestDialog = document.getElementById('guest-message-dialog');
 let exportRows = [];
 
 function hasAdminSession() {
@@ -38,6 +39,16 @@ function appendCell(row, value, className = '') {
   return cell;
 }
 
+function openGuestMessage(guest, messages, unmatched = false) {
+  document.getElementById('guest-message-name').textContent = guest.nombre || 'Invitado';
+  document.getElementById('guest-message-status').textContent =
+    unmatched
+      ? 'Mensaje sin invitado asociado'
+      : `${attendanceLabel(guest.asistira)} · ${guest.acompanantes ?? 0} acompañante(s)`;
+  document.getElementById('guest-message-body').textContent = messages || 'Este invitado no dejó un mensaje.';
+  guestDialog.showModal();
+}
+
 async function loadRecords() {
   if (!hasAdminSession()) {
     message.textContent = 'Inicia sesión como administrador desde la invitación para consultar este registro.';
@@ -68,6 +79,8 @@ async function loadRecords() {
   });
 
   const guests = result.guests;
+  const guestNames = new Set(guests.map((guest) => normalizedName(guest.nombre)));
+  const unmatchedWishes = result.wishes.filter((wish) => !guestNames.has(normalizedName(wish.nombre)));
   const yesCount = guests.filter((guest) => guest.asistira === true).length;
   const noCount = guests.filter((guest) => guest.asistira === false).length;
   document.getElementById('count-total').textContent = String(guests.length);
@@ -81,7 +94,14 @@ async function loadRecords() {
       .filter(Boolean)
       .join('\n');
     const row = document.createElement('tr');
-    appendCell(row, guest.nombre || '—');
+    const nameCell = document.createElement('td');
+    const nameButton = document.createElement('button');
+    nameButton.type = 'button';
+    nameButton.className = 'guest-name-button';
+    nameButton.textContent = guest.nombre || '—';
+    nameButton.addEventListener('click', () => openGuestMessage(guest, messages));
+    nameCell.appendChild(nameButton);
+    row.appendChild(nameCell);
     const statusCell = appendCell(row, attendanceLabel(guest.asistira));
     statusCell.replaceChildren();
     const pill = document.createElement('span');
@@ -96,7 +116,27 @@ async function loadRecords() {
     return [guest.nombre || '', attendanceLabel(guest.asistira), guest.acompanantes ?? 0, formatDate(guest.created_at), messages];
   });
 
-  message.textContent = `Reporte actualizado. ${guests.length} invitado(s) registrado(s).`;
+  unmatchedWishes.forEach((wish) => {
+    const row = document.createElement('tr');
+    const nameCell = document.createElement('td');
+    const nameButton = document.createElement('button');
+    nameButton.type = 'button';
+    nameButton.className = 'guest-name-button';
+    nameButton.textContent = wish.nombre || 'Invitado sin nombre';
+    nameButton.addEventListener('click', () => openGuestMessage(wish, wish.mensaje, true));
+    nameCell.appendChild(nameButton);
+    row.appendChild(nameCell);
+    appendCell(row, 'Mensaje sin invitado asociado');
+    appendCell(row, '—');
+    appendCell(row, formatDate(wish.created_at));
+    appendCell(row, wish.mensaje || '—');
+    rows.appendChild(row);
+    exportRows.push([wish.nombre || 'Invitado sin nombre', 'Mensaje sin invitado asociado', '—', formatDate(wish.created_at), wish.mensaje || '']);
+  });
+
+  message.textContent = result.wishes.length
+    ? `Reporte actualizado. ${guests.length} invitado(s) y ${result.wishes.length} mensaje(s) visible(s).`
+    : `Reporte actualizado. ${guests.length} invitado(s); no hay mensajes visibles. Si ya enviaron, aplica la migración de Supabase para habilitar su lectura.`;
   exportButton.disabled = false;
 }
 
@@ -120,4 +160,8 @@ function downloadExcelWorkbook() {
 
 document.getElementById('btn-refresh').addEventListener('click', loadRecords);
 exportButton.addEventListener('click', downloadExcelWorkbook);
+document.getElementById('btn-close-guest-dialog').addEventListener('click', () => guestDialog.close());
+guestDialog.addEventListener('click', (event) => {
+  if (event.target === guestDialog) guestDialog.close();
+});
 loadRecords();

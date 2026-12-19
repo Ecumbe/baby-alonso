@@ -249,8 +249,10 @@ export function initWelcomeFlow({ onEnterInvitation }) {
       showNameGate();
     };
 
-    welcomeScreen.addEventListener('animationend', goToGate, { once: true });
-    setTimeout(goToGate, 800);
+    welcomeScreen.addEventListener('animationend', (event) => {
+      if (event.target === welcomeScreen) goToGate();
+    }, { once: true });
+    setTimeout(goToGate, 520);
   });
 
   // Reglas 6 y 9: Mínimo nombre y apellido; si ya existe en Supabase no duplica ni modifica
@@ -278,11 +280,13 @@ export function initWelcomeFlow({ onEnterInvitation }) {
     }
 
     if (submitBtn) submitBtn.disabled = true;
-    setFeedback(feedbackEl, 'Verificando...', '');
+    gateForm?.classList.add('is-verifying');
+    setFeedback(feedbackEl, 'Verificando...', 'loading');
 
     const result = await findOrRegisterGuest(validation.cleanName);
 
     if (submitBtn) submitBtn.disabled = false;
+    gateForm?.classList.remove('is-verifying');
 
     if (!result.ok || !result.guest) {
       setFeedback(
@@ -358,9 +362,10 @@ export function initWelcomeFlow({ onEnterInvitation }) {
 function setFeedback(el, text, type) {
   if (!el) return;
   el.textContent = text;
-  el.classList.remove('is-success', 'is-error');
+  el.classList.remove('is-success', 'is-error', 'is-loading');
   if (type === 'success') el.classList.add('is-success');
   if (type === 'error') el.classList.add('is-error');
+  if (type === 'loading') el.classList.add('is-loading');
 }
 
 function showAttendanceEffect(attends) {

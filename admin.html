@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Administración | Baby Alonso</title>
-  <link rel="stylesheet" href="css/admin.css?v=20261219-1" />
+  <link rel="stylesheet" href="css/admin.css?v=20261219-3" />
 </head>
 <body>
   <main class="admin-page">
@@ -44,7 +44,18 @@
       </table>
     </section>
   </main>
+  <dialog id="guest-message-dialog" class="guest-message-dialog" aria-labelledby="guest-message-name">
+    <header class="guest-dialog-header">
+      <div>
+        <p class="admin-eyebrow">Mensaje del invitado</p>
+        <h2 id="guest-message-name"></h2>
+      </div>
+      <button id="btn-close-guest-dialog" class="guest-dialog-close" type="button" aria-label="Cerrar">×</button>
+    </header>
+    <p id="guest-message-status" class="guest-dialog-status"></p>
+    <div id="guest-message-body" class="guest-dialog-body"></div>
+  </dialog>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-  <script type="module" src="js/admin.js?v=20261219-2"></script>
+  <script type="module" src="js/admin.js?v=20261219-5"></script>
 </body>
 </html>

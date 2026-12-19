@@ -436,13 +436,13 @@
 
   100% {
     opacity: 0;
-    transform: scale(1.08) translateY(-28px);
-    filter: blur(8px);
+    transform: scale(1.04) translateY(-16px);
+    filter: blur(4px);
   }
 }
 
 .welcome-screen.is-leaving {
-  animation: welcomeDisappear 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: welcomeDisappear 0.48s cubic-bezier(0.4, 0, 0.2, 1) forwards;
   pointer-events: none;
 }
 
@@ -460,8 +460,28 @@
 }
 
 .is-entering {
-  animation: cardAppear 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: cardAppear 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
+.gate-compact-form.is-verifying {
+  opacity: 0.86;
+  transition: opacity 0.18s ease;
+}
+
+#gate-feedback.is-loading::before {
+  content: '';
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  margin-right: 0.45em;
+  border: 2px solid rgba(116, 78, 35, 0.25);
+  border-top-color: var(--color-honey-dark);
+  border-radius: 50%;
+  vertical-align: -0.12em;
+  animation: gateCheckSpin 0.65s linear infinite;
+}
+
+@keyframes gateCheckSpin { to { transform: rotate(360deg); } }
 
 /* ==========================================================================
    ANIMACIONES AL DESLIZAR (ENTRAR Y DESAPARECER AL SALIR DEL VIEWPORT)
