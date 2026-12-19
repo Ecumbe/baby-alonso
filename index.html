@@ -19,9 +19,8 @@
   <link rel="stylesheet" href="css/variables.css?v=20261218-9" />
   <link rel="stylesheet" href="css/fonts.css?v=20261218-9" />
   <link rel="stylesheet" href="css/base.css?v=20261218-9" />
-  <link rel="stylesheet" href="css/animations.css?v=20261219-1" />
-  <link rel="stylesheet" href="css/components.css?v=20261219-2" />
-  <link rel="stylesheet" href="css/debug-coords.css?v=20261218-9" />
+  <link rel="stylesheet" href="css/animations.css?v=20261219-2" />
+  <link rel="stylesheet" href="css/components.css?v=20261219-4" />
 </head>
 
 <body>
@@ -33,7 +32,7 @@
          (Background difuminado distinto + PNG sube tipo parallax +
          texto escrito "Alonso / está por llegar" + botón al final)
          ========================================================= -->
-    <section id="welcome-screen" class="welcome-screen" data-coord-section="welcome"
+    <section id="welcome-screen" class="welcome-screen"
       aria-label="Pantalla de bienvenida">
       <div class="png-layer" aria-hidden="true">
         <div class="png-slot png-slot--bg welcome-bg-anim" data-png-slot="welcome-bg"
@@ -68,16 +67,17 @@
     <!-- =========================================================
          2. MODAL DE NOMBRE (Solo mensaje + input + botoncito al lado)
          ========================================================= -->
-    <section id="name-gate" class="name-gate is-hidden" data-coord-section="name-gate"
+    <section id="name-gate" class="name-gate is-hidden"
       aria-label="Ingreso de nombre y apellido">
       <div class="png-layer" aria-hidden="true">
         <div class="png-slot png-slot--bg" data-png-slot="gate-bg" data-label="PNG Fondo Modal (fondo-modal-nombre.png)"
           style="--x: 50%; --y: 50%; --w: 100%;"></div>
-        <div class="png-slot png-slot--floating" data-png-slot="gate-top-deco" data-label="PNG Abejita (abejita.png)"
-          style="--x: 82%; --y: 15%; --w: 24%;"></div>
-        <div class="png-slot" data-png-slot="gate-character" data-label="PNG Modal (personaje-modal.png)"
-          style="--x: 20%; --y: 84%; --w: 32%;"></div>
+        <div class="png-slot gate-character-slot" data-png-slot="gate-character" data-label="PNG Modal (personaje-modal.png)"
+          style="--x: 20%; --y: 50%; --w: 54vh;"></div>
       </div>
+
+      <div class="png-slot png-slot--floating gate-bee-front" data-png-slot="gate-top-deco"
+        data-label="PNG Abejita (abejita.png)" style="--x: 75%; --y: 61%; --w: 24%;"></div>
 
       <div class="storybook-card name-gate-card">
         <form id="rsvp-gate-form" class="gate-compact-form" novalidate>
@@ -104,7 +104,7 @@
     <main id="invitation-main" class="invitation-main is-hidden">
 
       <!-- SECCIÓN 1: HERO -->
-      <section id="sec-hero" class="inv-section inv-hero" data-coord-section="hero">
+      <section id="sec-hero" class="inv-section inv-hero">
         <div class="png-layer" aria-hidden="true">
           <div class="png-slot hero-balloon-slot" data-png-slot="hero-deco-top"
             data-label="PNG Globos (globos-hero.png)" style="--x: 50%; --y: 26%; --w: 84%; --hero-balloon-scale: 1;">
@@ -129,7 +129,7 @@
       </section>
 
       <!-- SECCIÓN 2: CUENTA REGRESIVA -->
-      <section id="sec-countdown" class="inv-section inv-countdown" data-coord-section="countdown">
+      <section id="sec-countdown" class="inv-section inv-countdown">
         <svg class="countdown-bee-trail" aria-hidden="true"></svg>
         <div class="png-slot countdown-bee-slot" data-png-slot="countdown-bee" data-label="PNG Abejita (abejita.png)"
           data-scroll-label="Abeja countdown" data-scroll-x="50" data-scroll-enter="-35" data-scroll-exit="67.8"
@@ -175,7 +175,7 @@
       </section>
 
       <!-- SECCIÓN 3: REGALOS -->
-      <section id="sec-gifts" class="inv-section inv-gifts" data-coord-section="gifts">
+      <section id="sec-gifts" class="inv-section inv-gifts">
         <div class="png-layer" aria-hidden="true">
           <div class="png-slot gifts-deco-slot" data-png-slot="gifts-deco" data-label="PNG Regalos (regalos-deco.png)"
             data-scroll-anim="gift-deco" style="--x: 31%; --y: 15%; --w: 72%;"></div>
@@ -194,14 +194,14 @@
       </section>
 
       <!-- SECCIÓN 5: ESTADO DE ASISTENCIA + BUENOS DESEOS -->
-      <section id="sec-rsvp" class="inv-section inv-rsvp" data-coord-section="rsvp">
+      <section id="sec-rsvp" class="inv-section inv-rsvp">
         <div class="png-layer" aria-hidden="true">
           <div class="png-slot" data-png-slot="rsvp-pooh" data-label="PNG Despedida (pooh-despedida.png)"
             style="--x: 50%; --y: 88%; --w: 44%;"></div>
         </div>
 
         <div class="section-inner storybook-card rsvp-card" data-scroll-anim="fade-up">
-          <div class="png-slot rsvp-sticker-slot" data-png-slot="rsvp-sticker"
+          <div class="png-slot rsvp-sticker-slot" data-png-slot="rsvp-sticker" data-scroll-anim="rsvp-sticker"
             data-label="Sticker de asistencia" style="--x: 90%; --y: 10%; --w: 25.5%;"></div>
           <p class="eyebrow">Tu asistencia</p>
           <h3 class="section-heading font-display">Confirmación</h3>
@@ -222,7 +222,7 @@
         </div>
 
         <div class="section-inner storybook-card rsvp-card rsvp-wishes-card" data-scroll-anim="fade-up">
-          <div class="png-slot rsvp-wish-pooh-slot" data-png-slot="rsvp-wish-pooh"
+          <div class="png-slot rsvp-wish-pooh-slot" data-png-slot="rsvp-wish-pooh" data-scroll-anim="rsvp-wish-pooh"
             data-label="Pooh en buenos deseos" style="--x: 9%; --y: 80%; --w: 36%;"></div>
           <h4 class="wish-subheading font-display">Buenos deseos para Alonso Benjamín</h4>
           <form id="wish-form" class="rsvp-form" novalidate>
@@ -242,7 +242,7 @@
       </section>
 
       <!-- FOOTER CON OPCIÓN SÚPER PEQUEÑA "salir" -->
-      <footer class="inv-footer" data-coord-section="footer">
+      <footer class="inv-footer">
         <p class="font-display">¡Te esperamos con mucho cariño!</p>
         <small>Baby Shower de Alonso Benjamín</small>
         <div class="exit-row">
@@ -255,35 +255,10 @@
 
   <div class="scroll-frosted-edge" aria-hidden="true"></div>
 
-  <!-- =========================================================
-       MODO COORDENADAS (Se desactiva fácil en js/config.js)
-       ========================================================= -->
-  <aside id="coord-hud" class="coord-hud is-hidden" aria-label="Inspector de coordenadas">
-    <div class="coord-hud-header">
-      <strong>📍 Modo Coordenadas</strong>
-      <div class="coord-hud-actions">
-        <button id="coord-toggle-grid" type="button" class="coord-btn">Cuadrícula</button>
-        <button id="coord-toggle-slots" type="button" class="coord-btn">PNGs</button>
-        <button id="coord-minimize" type="button" class="coord-btn">_</button>
-      </div>
-    </div>
-    <div id="coord-hud-body" class="coord-hud-body">
-      <p id="coord-readout" class="coord-readout">
-        Toca o pasa el cursor sobre cualquier sección para ver X% / Y%.
-      </p>
-      <p id="coord-scroll-readout" class="coord-scroll-readout">
-        Desplazamiento: 0% · sección: - · x: 50.0% · y: 0.0%
-      </p>
-      <p id="coord-scroll-targets" class="coord-scroll-readout"></p>
-      <div class="coord-copy-row">
-        <code id="coord-snippet">sección: - | x: 0% | y: 0%</code>
-        <button id="coord-copy-btn" type="button" class="coord-btn coord-btn--primary">Copiar</button>
-      </div>
-    </div>
-  </aside>
+
 
   <!-- Scripts de la aplicación -->
-  <script type="module" src="js/main.js?v=20261219-2"></script>
+  <script type="module" src="js/main.js?v=20261219-3"></script>
 </body>
 
 </html>

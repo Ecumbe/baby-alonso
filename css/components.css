@@ -141,6 +141,14 @@
   gap: 0.95rem;
 }
 
+.gate-character-slot img {
+  transform: scaleX(-1);
+}
+
+.gate-bee-front {
+  z-index: calc(var(--z-content) + 1);
+}
+
 .gate-prompt {
   display: block;
   font-size: clamp(1.45rem, 5.2vw, 1.75rem);

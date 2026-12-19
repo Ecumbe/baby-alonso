@@ -1,7 +1,6 @@
-import { CONFIG } from './config.js?v=20261219-2';
+import { CONFIG } from './config.js?v=20261219-3';
 import { initWelcomeFlow } from './welcome.js?v=20261219-2';
 import { initScrollAnimations, refreshScrollAnimations } from './scroll-animations.js?v=20261218-9';
-import { initDebugCoords } from './debug-coords.js?v=20261218-9';
 import { saveGuestWish } from './supabase-client.js?v=20261219-1';
 import { initBeeFlight } from './bee-flight.js?v=20261218-9';
 
@@ -260,7 +259,6 @@ document.addEventListener('DOMContentLoaded', () => {
   hydratePngSlots();
   initCountdown();
   initWishForm();
-  initDebugCoords();
   initScrollAnimations();
   const updateHeroBalloonScale = initHeroBalloonScroll();
   const updateHoneyJarVisibility = initHoneyJarScroll();

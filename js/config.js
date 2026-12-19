@@ -2,11 +2,6 @@
 // CONFIGURACIÓN PRINCIPAL DEL PROYECTO
 // ============================================================================
 export const CONFIG = {
-  // Cambia a `false` cuando ya hayas colocado todas tus imágenes PNG
-  // y quieras desactivar el modo de coordenadas.
-  // También puedes forzarlo por URL con ?coords=1 o ?coords=0
-  DEBUG_COORDS: true,
-
   // Credenciales públicas de Supabase (Project URL y publishable key)
   // Conectado al proyecto Supabase: inv (jcxhadjnmyphnnxufmny)
   SUPABASE_URL: 'https://jcxhadjnmyphnnxufmny.supabase.co',

@@ -637,14 +637,79 @@
   }
 }
 
-.rsvp-sticker-slot img {
+#sec-rsvp .rsvp-sticker-slot[data-scroll-anim],
+#sec-rsvp .rsvp-wish-pooh-slot[data-scroll-anim] {
+  opacity: 0;
+  filter: blur(2px);
+  transform: translate(-50%, -50%);
+  transition: opacity 0.55s ease, filter 0.55s ease;
+}
+
+#sec-rsvp .rsvp-sticker-slot[data-scroll-anim].is-visible,
+#sec-rsvp .rsvp-wish-pooh-slot[data-scroll-anim].is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate(-50%, -50%);
+}
+
+#sec-rsvp .rsvp-sticker-slot[data-scroll-anim].is-exiting-top,
+#sec-rsvp .rsvp-sticker-slot[data-scroll-anim].is-exiting-bottom,
+#sec-rsvp .rsvp-wish-pooh-slot[data-scroll-anim].is-exiting-top,
+#sec-rsvp .rsvp-wish-pooh-slot[data-scroll-anim].is-exiting-bottom {
+  opacity: 0;
+  filter: blur(2px);
+  transform: translate(-50%, -50%);
+}
+
+#sec-rsvp .rsvp-sticker-slot img,
+#sec-rsvp .rsvp-wish-pooh-slot img {
+  opacity: 0;
   filter: drop-shadow(0 4px 7px rgba(75, 50, 25, 0.18));
-  transform: rotate(-10deg);
-  animation: rsvpStickerFloat 3.6s ease-in-out infinite;
+  transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#sec-rsvp .rsvp-sticker-slot img {
+  transform: translate(26px, -18px) scale(0.72) rotate(-10deg);
+}
+
+#sec-rsvp .rsvp-sticker-slot.is-visible img {
+  opacity: 1;
+  transform: translate(0, 0) scale(1) rotate(-10deg);
+  animation: rsvpStickerFloat 3.7s ease-in-out 0.7s infinite;
+}
+
+#sec-rsvp .rsvp-wish-pooh-slot img {
+  transform: translate(-22px, 32px) scale(0.72);
+}
+
+#sec-rsvp .rsvp-wish-pooh-slot.is-visible img {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+  animation: rsvpPoohFloat 4.2s ease-in-out 0.7s infinite;
+}
+
+#sec-rsvp .rsvp-sticker-slot.is-exiting-top img,
+#sec-rsvp .rsvp-sticker-slot.is-exiting-bottom img {
+  opacity: 0;
+  transform: translate(26px, -18px) scale(0.72) rotate(-10deg);
+  animation: none;
+}
+
+#sec-rsvp .rsvp-wish-pooh-slot.is-exiting-top img,
+#sec-rsvp .rsvp-wish-pooh-slot.is-exiting-bottom img {
+  opacity: 0;
+  transform: translate(-22px, 32px) scale(0.72);
+  animation: none;
 }
 
 @keyframes rsvpStickerFloat {
   0%,
   100% { translate: 0 0; }
   50% { translate: 0 -5px; }
+}
+
+@keyframes rsvpPoohFloat {
+  0%,
+  100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 0 -6px; rotate: 1.2deg; }
 }
